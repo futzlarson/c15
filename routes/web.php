@@ -25,7 +25,6 @@ Route::post('/', function(Request $req) {
 Route::get('/{code}', function($code) {
     $url = Url::where('code', $code)->firstOrFail();
     $url->increment('count');
-    $url->last_updated = now();
 
     return redirect($url->original);
 });
